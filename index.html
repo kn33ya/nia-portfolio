@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<!-- =====================================================================
+     INDEX.HTML: the structure (what's on the page)
+     style.css controls how it looks. script.js controls how it moves.
+     Keep all three files in the same folder and open index.html.
+     (It needs internet for p5.js and the Inter font.)
+     ===================================================================== -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Makes the page fit phone screens (and draw under the notch) -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nia Baker | Portfolio</title>
+
+<!-- The Inter font from Google Fonts (used for the filter words) -->
+
+<!-- p5.js, the library that draws the aura. It loads first so script.js can use it. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+
+<!-- Your styles -->
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== OPENING ANIMATION =====================
+     A full-screen canvas that covers the page while intro.js plays the opening animation,
+     then removes itself. aria-hidden hides it from screen readers because it's decoration. -->
+<canvas id="intro" aria-hidden="true"></canvas>
+
+<!-- The dissolve used when a case study opens and closes. popover="manual" lets it appear above the
+     full-screen pop-up. It stays hidden until script.js shows it. -->
+<canvas id="dissolve" popover="manual" aria-hidden="true"></canvas>
+
+<!-- The custom cursor (see CURSOR in script.js): a tiny square that follows the mouse and turns into a
+     "View case study" pill over a case study card. popover="manual" puts it in the "top layer" so it
+     stays visible above the full-screen case study and the dissolve. Decoration only, so screen
+     readers skip it. Touch screens never show it. -->
+<div id="cursor" popover="manual" aria-hidden="true"><span class="dot"></span><span class="pill">View case study</span><span class="tool-icon"></span></div>
+
+<!-- ===================== HERO (top of the page) ===================== -->
+<header class="hero" id="hero">
+  <!-- p5 adds the aura <canvas> into this header automatically -->
+
+  <!-- Top nav. Swap each href="#" for your real page link. -->
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#about" data-open="case-about" aria-haspopup="dialog">About</a>   <!-- opens the About pop-up below -->
+    <a href="https://calendar.app.google/EEyLNzF2u8rj7Svq7" target="_blank" rel="noopener">Contact</a>   <!-- opens your booking calendar -->
+  </nav>
+
+  <!-- The greeting. "Hello! I am" is plain text; the ASCII word is drawn
+       onto the <canvas> next to it by script.js. aria-label is for screen readers
+       and is updated whenever the word changes. -->
+  <div class="copy">
+    <h1><span class="iam">Hello! I am</span><canvas id="ascii" role="img" aria-label="Nia"></canvas></h1>
+  </div>
+</header>
+
+<!-- ===================== SECTION BELOW THE HERO ===================== -->
+<section class="below" id="work">
+
+  <!-- The sticky filter bar. The "marker" is the square that slides next to the selected word.
+       Each button's data-filter value is matched against the cards' data-tags below. -->
+  <aside class="filters" aria-label="Filter projects">
+    <span class="marker" aria-hidden="true"></span>
+    <ul>
+      <li><button type="button" data-filter="all" aria-pressed="false">all</button></li>
+      <li><button type="button" data-filter="fun" aria-pressed="false">fun!</button></li>
+      <li><button type="button" data-filter="design" aria-pressed="false">design</button></li>
+      <li><button type="button" data-filter="coding" aria-pressed="false">coding</button></li>
+    </ul>
+  </aside>
+
+  <!-- The case study cards. To add one, copy a whole <article> block.
+       data-tags lists which filters it shows up under (separate with spaces).
+       The "thumb t1" class picks the gradient picture (t1 to t5 are defined in style.css). -->
+  <div class="cases">
+    <!-- REAL case study. The empty "blank" square is where the image goes. To add an image,
+         replace the blank div with: <img class="thumb" src="your-image.jpg" alt="describe the image"> -->
+    <!-- data-open="case-bmw" makes the card clickable: it opens the <dialog id="case-bmw"> further down.
+         tabindex="0" and role="button" let keyboard users open it too. -->
+    <article class="case" data-tags="design" data-open="case-bmw" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="thumb dawg" role="img" aria-label="BMW and Layton Design Studio logos over a red-lit Sanford Stadium"><span class="dawg-logos"><img src="images/bmw-logo.png" alt="BMW" width="429" height="429" loading="lazy" decoding="async"><b aria-hidden="true"></b><img src="images/layton-logo-white.png" alt="Layton Design Studio" width="234" height="172" loading="lazy" decoding="async"></span></div>
+      <span class="tags">Design</span>
+      <h3>BMW Mean Machine</h3>
+      <p>A BMW X7 rebranded for UGA football’s 2026–2027 season: Beware of Dawg.</p>
+      <span class="more">View case study →</span>
+    </article>
+
+    <!-- REAL case study #2 (opens <dialog id="case-motorsports"> below) -->
+    <article class="case" data-tags="design" data-open="case-motorsports" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="thumb motor" role="img" aria-label="UGA Motorsports logo in white on a red background with streaks of light that shimmer"></div>
+      <span class="tags">Design</span>
+      <h3>UGA Motorsports Branding</h3>
+      <p>Creating a cohesive visual identity and brand toolkit for UGA Motorsports: a student-run racing team.</p>
+      <span class="more">View case study →</span>
+    </article>
+
+    <!-- REAL case study: Suburb Talks (opens <dialog id="case-suburb"> below) -->
+    <article class="case" data-tags="design" data-open="case-suburb" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="thumb spray" role="img" aria-label="The Suburb Talks show cover being spray painted onto a brick wall" data-src="images/suburb-show-cover.jpg"></div>
+      <span class="tags">Design</span>
+      <h3>Suburb Talks ReBrand</h3>
+      <p>A self-initiated rebrand of a podcast: merging a street-sign title with graffiti energy into one readable wordmark.</p>
+      <span class="more">View case study →</span>
+    </article>
+
+    <!-- REAL case study #3 (opens <dialog id="case-moonlit"> below) -->
+    <article class="case" data-tags="design coding" data-open="case-moonlit" tabindex="0" role="button" aria-haspopup="dialog">
+      <img class="thumb" src="images/moonlit-homepage.jpg" alt="Moonlit Illustration website homepage with the wordmark and newest arrivals" width="1600" height="914" loading="lazy" decoding="async">
+      <span class="tags">Design · Coding</span>
+      <h3>Moonlit Illustration</h3>
+      <p>A website allowing users to explore and purchase products easily, with a custom sparkle cursor.</p>
+      <span class="more">View case study →</span>
+    </article>
+
+    <!-- two tags = this card appears under both "coding" and "fun" -->
+    <!-- REAL case study #4 (opens <dialog id="case-firstflow"> below) -->
+    <article class="case" data-tags="design" data-open="case-firstflow" tabindex="0" role="button" aria-haspopup="dialog">
+      <img class="thumb" src="images/firstflow-final.jpg" alt="Final zine layout: eight panels in teal and purple with illustrations and the title Your First Flow" width="1600" height="1236" loading="lazy" decoding="async">
+      <span class="tags">Design</span>
+      <h3>Your First Flow</h3>
+      <p>A zine about a teen’s first period, created for Serenity, Courage, and Wisdom.</p>
+      <span class="more">View case study →</span>
+    </article>
+
+    <!-- REAL case study #5 (opens <dialog id="case-matcha"> below) -->
+    <article class="case" data-tags="coding" data-open="case-matcha" tabindex="0" role="button" aria-haspopup="dialog">
+      <img class="thumb" src="images/matcha-panel-1.jpg" alt="Panel 1: Matcha Madness webpage built from scratch, with a blurred photo of a matcha bowl on a wooden board behind the title" width="1200" height="661" loading="lazy" decoding="async">
+      <span class="tags">Coding</span>
+      <h3>Matcha Madness</h3>
+      <p>A three-panel webpage reconstruction using Bootstrap methods: one site rebuilt three different ways.</p>
+      <span class="more">View case study →</span>
+    </article>
+
+    <!-- REAL case study #6 (opens <dialog id="case-kaleidosoul"> below) -->
+    <article class="case" data-tags="coding design" data-open="case-kaleidosoul" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="thumb kaleido" role="img" aria-label="Animated, flowing mandala posters from the Kaleidosoul project"></div>
+      <span class="tags">Coding · Design</span>
+      <h3>Kaleidosoul</h3>
+      <p>Comparing mandalas made by a p5.js program with mandalas made by human hands.</p>
+      <span class="more">View case study →</span>
+    </article>
+
+    <!-- Book Garden: not a case study. data-href makes the whole card a link to the live site (opens in a new tab). -->
+    <article class="case" data-tags="coding fun" data-href="https://kn33ya.github.io/book-garden/" tabindex="0" role="link">
+      <div class="thumb tree" role="img" aria-label="Animated trees growing one after another, like the trees in Book Garden"></div>
+      <span class="tags">Coding · Fun</span>
+      <h3>Book Garden</h3>
+      <p>Every book I’ve read this year, grown as a tree using p5.js.</p>
+      <span class="more">Visit website ↗</span>
+    </article>
+
+
+  </div>
+</section>
+
+<!-- ===================== CASE STUDY (FULL SCREEN) =====================
+     A <dialog> is a built-in pop-up (here styled to fill the whole screen). It stays hidden until script.js opens it,
+     and it handles the dark backdrop, the Esc key, and keyboard focus for you.
+     To add another case study, copy this whole block, give it a new id (like "case-cheese"),
+     and put that same id in the matching card's data-open="..." above.
+     Each blank square is a placeholder: replace it with
+     <img class="thumb" src="your-image.jpg" alt="describe the image">. -->
+<dialog class="study cs" id="case-bmw" aria-labelledby="bmw-title">
+  <button class="study-close" type="button" aria-label="Close case study">&times;</button>
+  <div class="study-body cs-body">
+    <nav class="cs-nav" aria-label="Sections">
+      <button type="button" data-target="b-context" class="is-on">Context</button>
+      <button type="button" data-target="b-research">Research</button>
+      <button type="button" data-target="b-concepts">Concepts</button>
+      <button type="button" data-target="b-car">The car</button>
+      <button type="button" data-target="b-takeaways">Takeaways</button>
+    </nav>
+    <div class="cs-main">
+      <header class="cs-head">
+        <p class="cs-eyebrow">Design &middot; Team project &middot; Layton Design Studio</p>
+        <h2 id="bmw-title">BMW Mean Machine</h2>
+        <p class="lede">Rebranding the Mean Machine: a BMW X7 that will represent UGA for the entire 2026&ndash;2027 football season.</p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Concept lead, Beware of Dawg</dd></div>
+          <div><dt>Team</dt><dd>12 designers</dd></div>
+          <div><dt>Timeline</dt><dd>April&ndash;May 2026</dd></div>
+          <div><dt>Tools</dt><dd>Adobe Illustrator</dd></div>
+        </dl>
+      </header>
+      <img class="thumb" src="images/bmw-concept-final.jpg" alt="Final Beware of Dawg wrap concept shown from the side, the back and above on the BMW X7" width="1729" height="779" decoding="async">
+
+      <section id="b-context">
+        <h3>Context</h3>
+        <p class="hook">A season-long car, and a fan vote.</p>
+        <p>Layton Design Studio partnered with UGA Athletics and BMW to rebrand the Mean Machine &mdash; a BMW X7 that will represent UGA for the entire 2026&ndash;2027 football season. A team of 12 designers developed three original wrap concepts, with UGA football fans voting on the winner through a social media poll. I led concept development for Beware of Dawg.</p>
+      </section>
+      <section id="b-research">
+        <h3>Research</h3>
+        <p class="hook">We started with what came before.</p>
+        <p>Representatives from UGA Athletics and BMW walked us through previous Mean Machine models and shared what they wanted carried forward. From there, we sketched, identified recurring themes, and built moodboards around three directions: Collegiate, All-Over Print, and Aggressive.</p>
+        <div class="car nat two" role="region" aria-roledescription="carousel" aria-label="Concept moodboards">
+          <div class="car-track" tabindex="0">
+            <div class="car-slide"><figure><img src="images/bmw-concept-collegiate.jpg" alt="Concept 1: Collegiate moodboard of UGA football photos, jerseys, and posters" width="680" height="640" decoding="async"><figcaption>Concept 1: Collegiate</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/bmw-concept-all-over-print.jpg" alt="Concept 2: All-Over Print moodboard with patterned car wraps and bold graphic type" width="678" height="600" decoding="async"><figcaption>Concept 2: All-Over Print</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/bmw-concept-aggressive.jpg" alt="Concept 3: Aggressive moodboard with red and black car wraps, graffiti, and rough textures" width="1600" height="975" decoding="async"><figcaption>Concept 3: Aggressive</figcaption></figure></div>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous">&#8592;</button>
+          <button type="button" class="car-btn next" aria-label="Next">&#8594;</button>
+          <div class="car-dots" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section id="b-concepts">
+        <h3>Concept development</h3>
+        <p class="hook">From three directions to three concepts.</p>
+        <p>Each designer picked a concept to visualize. After reviewing those sketches, we pulled the elements we liked and built rough Illustrator mockups for each direction. Then came the &ldquo;Frankenstein&rdquo; exercise. We mixed and matched pieces from everyone&rsquo;s cars to build something new. Teams formed around the results, and from those hybrids came the three final concepts:</p>
+        <div class="cs-cards cs-flow">
+          <div><span class="cs-from">All-Over Print <i>&rarr;</i></span><b>Make Noise!</b></div>
+          <div><span class="cs-from">Collegiate <i>&rarr;</i></span><b>How &rsquo;Bout Them Dawgs</b></div>
+          <div><span class="cs-from">Aggressive <i>&rarr;</i></span><b>Beware of Dawg</b></div>
+        </div>
+      </section>
+      <section id="b-car">
+        <h3>The car</h3>
+        <p class="hook">Meet the Mean Machine.</p>
+        <figure class="cs-one"><img class="thumb" src="images/bmw-me-mean-machine.jpg" alt="Nia smiling in front of the wrapped Mean Machine BMW X7 on UGA's campus" width="1600" height="1200" loading="lazy" decoding="async"><figcaption>me &amp; the mean machine!</figcaption></figure>
+        <figure class="cs-one"><img class="thumb" src="images/bmw-mean-machine-side.jpg" alt="Side view of the Mean Machine: a black BMW X7 wrapped in red, white and black graffiti-style Mean Machine graphics with claw marks and chains" width="1600" height="1200" loading="lazy" decoding="async"><figcaption>clear mean machine side view</figcaption></figure>
+      </section>
+      <section id="b-takeaways">
+        <h3>Takeaways</h3>
+        <p class="hook">What I took from it.</p>
+        <div class="cs-cards">
+          <div><b>Finding direction</b><span>Translating a broad, vague brief into something concrete, and learning to find direction where there isn&rsquo;t much given to you.</span></div>
+          <div><b>Meeting people where they are</b><span>Working alongside 12 designers with completely different processes pushed me to move forward together. I built sharper teamwork, stronger instincts, and a lot more confidence in Illustrator.</span></div>
+          <div><b>What I&rsquo;d push next</b><span>If I could revisit Beware of Dawg, I&rsquo;d push more iterations of the final design; there were so many aggressive elements of the Bulldawg brand left to explore.</span></div>
+        </div>
+      </section>
+
+      <footer class="cs-foot">
+        <button type="button" class="cs-back">Back to all work</button>
+      </footer>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="study cs" id="case-suburb" aria-labelledby="suburb-title">
+  <button class="study-close" type="button" aria-label="Close case study">&times;</button>
+  <div class="study-body cs-body">
+    <nav class="cs-nav" aria-label="Sections">
+      <button type="button" data-target="s-context" class="is-on">Context</button>
+      <button type="button" data-target="s-goals">Goals</button>
+      <button type="button" data-target="s-process">Process</button>
+      <button type="button" data-target="s-final">Final design</button>
+      <button type="button" data-target="s-use">In use</button>
+      <button type="button" data-target="s-takeaways">Takeaways</button>
+    </nav>
+    <div class="cs-main">
+      <header class="cs-head">
+        <p class="cs-eyebrow">Branding &middot; Personal project</p>
+        <h2 id="suburb-title">Suburb Talks ReBrand</h2>
+        <p class="lede">A self-initiated rebrand of a podcast I love: one readable wordmark that nods to the show&rsquo;s title and carries the crew&rsquo;s energy.</p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Designer</dd></div>
+          <div><dt>Team</dt><dd>Solo</dd></div>
+          <div><dt>Timeline</dt><dd>September&ndash;October 2026</dd></div>
+          <div><dt>Tools</dt><dd>InDesign</dd></div>
+        </dl>
+      </header>
+      <img class="thumb" src="images/suburb-final.jpg" alt="The final Suburb Talks logotype: a pink graffiti wordmark on a pink star, next to the show cover on a graffiti-covered brick wall" width="1466" height="882" loading="lazy" decoding="async">
+
+      <section id="s-context">
+        <h3>Context</h3>
+        <p class="hook">Two identities, neither complete.</p>
+        <p>While listening to my favorite podcast, I began to notice how its visual identity shows up across online platforms. The podcast currently uses two distinct brand identities:</p>
+        <div class="cs-pair">
+          <figure><img src="images/suburb-sign.png" alt="Spotify cover: a green street sign reading Suburb Talks on a pink background" width="231" height="229" loading="lazy" decoding="async"><figcaption>Spotify</figcaption></figure>
+          <figure><img src="images/suburb-instagram.png" alt="Instagram and YouTube avatar: a pink graffiti-style Suburb Talks logo on a star, in a circle" width="192" height="201" loading="lazy" decoding="async"><figcaption>Instagram &amp; YouTube</figcaption></figure>
+        </div>
+        <p><strong>Spotify:</strong> Features a classic street sign displaying the podcast title. This design directly reinforces the literal name of the show while scaling down clearly to remain legible at smaller sizes.</p>
+        <p><strong>Instagram &amp; YouTube:</strong> Features a star motif alongside a graffiti-style logo. This direction better captures the candid, playful spirit of the hosts, though the bubble lettering tends to become muddy and lose clarity when scaled down.</p>
+        <p>Both concepts offer strong merits: one anchors strictly to the title, while the other reflects the crew&rsquo;s personality. However, both benefit from further refinement. The street sign concept leaves room for layout experimentation, whereas the graffiti approach requires a cleaner structure to enhance legibility.</p>
+      </section>
+      <section id="s-goals">
+        <h3>Rebranding goals</h3>
+        <p class="hook">One wordmark that does both.</p>
+        <p>I decided to undertake a complete rebrand. The goal is to merge these two directions into a single, cohesive visual identity by combining a clever nod to the show&rsquo;s title with the vibrant energy of the team. Ultimately, the project aims to deliver a versatile, highly readable wordmark that maintains strong brand recognition across all digital platforms.</p>
+      </section>
+      <section id="s-process">
+        <h3>Design process</h3>
+        <p class="hook">Street art, straight from the source.</p>
+        <p>To kick off the design process, I immersed myself in the podcast to capture its core vibe. The host&rsquo;s unfiltered, easygoing banter and strong ties to Southern California and Los Angeles culture naturally pointed toward a street art direction. To achieve an authentic urban look, I experimented with texture, noise, and blur effects in InDesign.</p>
+        <div class="car nat two" role="region" aria-roledescription="carousel" aria-label="Logo experiments">
+          <div class="car-track" tabindex="0">
+            <div class="car-slide"><figure><img src="images/suburb-concept-1.png" alt="Experiment 1: black bubble lettering reading Sub-urb talks over a spray-painted star" width="514" height="506" decoding="async"><figcaption>Experiment 1</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/suburb-concept-2.png" alt="Experiment 2: stacked Sub-urb Talks lettering over a grey star" width="510" height="510" decoding="async"><figcaption>Experiment 2</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/suburb-concept-3.png" alt="Experiment 3: pink graffiti wordmark over a soft pink star outline" width="506" height="506" decoding="async"><figcaption>Experiment 3</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/suburb-concept-4.png" alt="Experiment 4: black graffiti wordmark inside a spray-painted star" width="516" height="510" decoding="async"><figcaption>Experiment 4</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/suburb-concept-5.png" alt="Experiment 5: a cleaner black wordmark on a lighter star" width="514" height="510" decoding="async"><figcaption>Experiment 5</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/suburb-concept-6.png" alt="Experiment 6: the wordmark knocked out of a black spray-painted block" width="516" height="514" decoding="async"><figcaption>Experiment 6</figcaption></figure></div>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous">&#8592;</button>
+          <button type="button" class="car-btn next" aria-label="Next">&#8594;</button>
+          <div class="car-dots" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section id="s-final">
+        <h3>Final design</h3>
+        <p class="hook">Star and graffiti, now legible.</p>
+        <p>After thorough experimentation, I landed on a final design that preserves the star motif and graffiti style while scaling down far more legibly.</p>
+        <figure class="cs-one"><img class="thumb" src="images/suburb-legibility.jpg" alt="Legibility testing: the final logo and show cover shown large and shrunk down to small sizes" width="1480" height="882" loading="lazy" decoding="async"><figcaption>Legibility testing at different sizes</figcaption></figure>
+      </section>
+      <section id="s-use">
+        <h3>In use</h3>
+        <p class="hook">On the platforms, and on the wall.</p>
+        <figure class="cs-one"><img class="thumb" src="images/suburb-mockups.jpg" alt="The final logo and show cover on a phone podcast player, held in hand" width="1344" height="860" loading="lazy" decoding="async"><figcaption>Logo and show cover in a podcast player</figcaption></figure>
+        <figure class="cs-one cs-narrow"><img class="thumb" src="images/suburb-show-cover.jpg" alt="The final show cover: the pink Suburb Talks wordmark painted over a colorful graffiti brick wall" width="914" height="914" loading="lazy" decoding="async"><figcaption>The show cover</figcaption></figure>
+      </section>
+
+      <section id="s-takeaways">
+        <h3>Takeaways</h3>
+        <p class="hook">What I took from it.</p>
+        <div class="cs-cards">
+          <div><b>Trust the vision</b><span>I had difficulties maintaining direction because I couldn&rsquo;t actively ask the client questions, but I had to trust myself and the vision and keep working.</span></div>
+          <div><b>Back to the drawing board</b><span>Going back to the drawing board is not bad! New ideas will emerge when you open up the sketchbook and draw some more. You never know if the design you&rsquo;re looking for would emerge through more sketches.</span></div>
+        </div>
+      </section>
+
+      <footer class="cs-foot">
+        <button type="button" class="cs-back">Back to all work</button>
+      </footer>
+    </div>
+  </div>
+</dialog>
+
+<!-- Case study #2. Same pattern as the one above: a <dialog> whose id matches the card's data-open.
+     Blank squares are placeholders: replace each with <img class="thumb" src="your-image.jpg" alt="describe the image">.
+     The text is from the project's PDF. -->
+<dialog class="study cs" id="case-motorsports" aria-labelledby="motorsports-title">
+  <button class="study-close" type="button" aria-label="Close case study">&times;</button>
+  <div class="study-body cs-body">
+    <nav class="cs-nav" aria-label="Sections">
+      <button type="button" data-target="m-context" class="is-on">Context</button>
+      <button type="button" data-target="m-research">Research</button>
+      <button type="button" data-target="m-system">Identity system</button>
+      <button type="button" data-target="m-use">In use</button>
+      <button type="button" data-target="m-takeaways">Takeaways</button>
+    </nav>
+    <div class="cs-main">
+      <header class="cs-head">
+        <p class="cs-eyebrow">Branding &middot; Team project &middot; Layton Design Studio, Spring 2026</p>
+        <h2 id="motorsports-title">UGA Motorsports</h2>
+        <p class="lede">Creating a cohesive visual identity and brand toolkit for UGA Motorsports: a student-run racing team.</p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Creative Director</dd></div>
+          <div><dt>Team</dt><dd>12 people</dd></div>
+          <div><dt>Timeline</dt><dd>1 month</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Illustrator, Photoshop</dd></div>
+        </dl>
+      </header>
+      <div class="ba ba-hero" style="--pos:50%">
+        <img src="images/motorsports-logo-black.jpg" alt="The earlier UGA Motorsports logo on black" width="1200" height="635" decoding="async">
+        <img class="ba-after" src="images/motorsports-logo-red.jpg" alt="The final UGA Motorsports logo in white on red" width="1200" height="635" decoding="async">
+        <span class="ba-line" aria-hidden="true"></span>
+        <span class="ba-tag l">Before</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Slide between the earlier logo and the final logo">
+      </div>
+      <p class="ba-note ba-hero-note">Drag to compare the earlier logo with the final one.</p>
+
+      <section id="m-context">
+        <h3>Context</h3>
+        <p class="hook">A team with drive, and nothing visual to match.</p>
+        <p>UGA Motorsports has drive, talent, and a competitive spirit, but their visual presence didn&rsquo;t reflect any of it. Without a consistent identity, it was difficult to build credibility with sponsors, recruit new members, and show up professionally at events. Our team was brought in to develop a brand from the ground up that captured the team&rsquo;s identity.</p>
+      </section>
+
+      <section id="m-research">
+        <h3>Research</h3>
+        <p class="hook">We started by listening..</p>
+        <p>We talked directly with UGA Motorsports members to understand who they are, how they see themselves, and how they want to be perceived.</p>
+        <img class="thumb" src="images/motorsports-team.jpg" alt="Team members gathered around the race car in the garage" width="1600" height="1200" loading="lazy" decoding="async">
+        <p>We ran structured sketching sessions to surface as many ideas as possible before narrowing down into concepts.</p>
+        <div class="study-grid landscape">
+          <figure><img class="thumb" src="images/motorsports-sketches-1.jpg" alt="Sketching session: logo ideas drawn on a long sheet of paper" width="1600" height="687" loading="lazy" decoding="async"></figure><figure><img class="thumb" src="images/motorsports-sketches-2.jpg" alt="Sketching session: more logo ideas with sticky notes and markers" width="1564" height="702" loading="lazy" decoding="async"></figure><figure><img class="thumb" src="images/motorsports-sketches-3.jpg" alt="Sketching session: a full sheet of lettering and logo concepts" width="1600" height="664" loading="lazy" decoding="async"></figure>
+        </div>
+      </section>
+
+      <section id="m-system">
+        <h3>Identity system</h3>
+        <p class="hook">From a direction to a complete system.</p>
+        <p>Once direction was established, the work shifted to building out a complete identity system.</p>
+        <div class="car" role="region" aria-roledescription="carousel" aria-label="Identity system pages">
+          <div class="car-track" tabindex="0">
+            <div class="car-slide"><figure><img src="images/motorsports-typography.png" alt="Typography page showing the Orbitron, Space Grotesk, and Inter typefaces" width="1200" height="669" decoding="async"><figcaption>Typography</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/motorsports-typography-guidelines.png" alt="Typography guidelines showing do and don’t examples for type sizing and spacing" width="1200" height="670" decoding="async"><figcaption>Typography guidelines</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/motorsports-logomark.png" alt="Logomark page with the UGA Motorsports logo and notes on its parts" width="1200" height="678" decoding="async"><figcaption>Logomark</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/motorsports-colors.png" alt="Brand colors page with red, black, and white swatches" width="1200" height="668" decoding="async"><figcaption>Brand colors</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/motorsports-dos-donts.png" alt="Application dos and don’ts showing the logo on correct and incorrect backgrounds" width="1200" height="663" decoding="async"><figcaption>Application dos and don&rsquo;ts</figcaption></figure></div>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous page">&#8592;</button>
+          <button type="button" class="car-btn next" aria-label="Next page">&#8594;</button>
+          <div class="car-dots" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section id="m-use">
+        <h3>In use</h3>
+        <p class="hook">The brand, out in the world.</p>
+        <p>Mockups were developed to show the brand in context on merchandise.</p>
+        <figure class="cs-one"><img class="thumb" src="images/motorsports-jacket.jpg" alt="UGA Motorsports logo on a black and white racing jacket" width="698" height="464" loading="lazy" decoding="async"><figcaption>Merchandise</figcaption></figure>
+      </section>
+
+      <section id="m-takeaways">
+        <h3>Takeaways</h3>
+        <p class="hook">What I took from it.</p>
+        <div class="cs-cards">
+          <div><b>Many voices, one direction</b><span>Holding space for lots of creative voices, then helping the team converge on one cohesive direction.</span></div>
+          <div><b>Ask the right questions</b><span>Reading between the lines of a client relationship and making confident decisions even when the direction isn&rsquo;t fully defined.</span></div>
+          <div><b>Sharper tools</b><span>Using Figma to share and iterate with the team in real time, and deepening my practice in Illustrator and Photoshop.</span></div>
+        </div>
+      </section>
+
+      <footer class="cs-foot">
+        <button type="button" class="cs-back">Back to all work</button>
+      </footer>
+    </div>
+  </div>
+</dialog>
+
+<!-- Case study #3. Same pattern as the others. Blank squares are placeholders: replace each with
+     <img class="thumb" src="your-image.jpg" alt="describe the image">. The text is from the project's PDF. -->
+<dialog class="study cs" id="case-moonlit" aria-labelledby="moonlit-title">
+  <button class="study-close" type="button" aria-label="Close case study">&times;</button>
+  <div class="study-body cs-body">
+    <nav class="cs-nav" aria-label="Sections">
+      <button type="button" data-target="ml-context" class="is-on">Context</button>
+      <button type="button" data-target="ml-design">Design</button>
+      <button type="button" data-target="ml-build">Build</button>
+      <button type="button" data-target="ml-results">Results</button>
+      <button type="button" data-target="ml-takeaways">Takeaways</button>
+    </nav>
+    <div class="cs-main">
+      <header class="cs-head">
+        <p class="cs-eyebrow">Design &middot; Coding &middot; Final project</p>
+        <h2 id="moonlit-title">Moonlit Illustration</h2>
+        <p class="lede">A website that lets people explore and purchase products easily.</p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Designer &amp; Developer</dd></div>
+          <div><dt>Team</dt><dd>Solo</dd></div>
+          <div><dt>Timeline</dt><dd>December 2025</dd></div>
+          <div><dt>Tools</dt><dd>WordPress, CSS, Figma, JavaScript</dd></div>
+        </dl>
+      </header>
+      <img class="thumb" src="images/moonlit-homepage.jpg" alt="Moonlit Illustration website homepage with the wordmark and newest arrivals" width="1600" height="914" loading="lazy" decoding="async">
+
+      <section id="ml-context">
+        <h3>Context</h3>
+        <p class="hook">A shop that feels as soft as the art.</p>
+        <p>&ldquo;Moonlit Illustration&rdquo; is an online store created to showcase and sell Moonlit Illustration&rsquo;s (my) artwork. The website needed to be visually aligned with the brand; soft, calming, and magical, while also providing a seamless shopping experience for users.</p>
+        <p>Moonlit Illustration (I) required a website that could: display artwork without clutter, allow users to browse, purchase, and explore products easily, and reflect the brand&rsquo;s aesthetic and stand out.</p>
+      </section>
+      <section id="ml-design">
+        <h3>Design</h3>
+        <p class="hook">Brand first, then wireframes.</p>
+        <p>I started by creating the branding for the website. The words that were given to me were: soft, whimsical, magical, and there was already an existing logo. Using Figma, I created a wordmark and a style guide for the website.</p>
+        <figure class="cs-one"><img class="thumb" src="images/moonlit-style-guide.png" alt="Moonlit Illustration style guide with the fairy cursor, wordmark, color palette, and fonts" width="1480" height="1182" loading="lazy" decoding="async"><figcaption>Moonlit Illustration Style Guide</figcaption></figure>
+        <p>From here, I sketched a wireframe for the website. Planning out the Home, Shop, Product Detail, About, Cart, and Checkout pages.</p>
+        <figure class="cs-one"><div class="thumb blank" role="img" aria-label="Image coming soon"></div><figcaption>Wireframe Sketches</figcaption></figure>
+      </section>
+      <section id="ml-build">
+        <h3>Build</h3>
+        <p class="hook">Sparkles, but not too many.</p>
+        <p>After getting a clear idea of what I wanted for the website, I started to actualize the sketch in WordPress.</p>
+        <p>I decided to use the theme Photo Nook, not only for its clean and minimal layout, but also for its ability to show off artwork efficiently. I used the custom namemark as the first thing you see on the home page. I also implemented a custom cursor effect that creates sparkles as you move about the website using light JavaScript and CSS. I added a back-to-top button to enhance usability. I tested the website on multiple devices and browsers, and gathered feedback on the ease of browsing and checkout flow, adjusted spacing, and button styles accordingly.</p>
+        <div class="study-grid">
+          <figure><div class="thumb blank" role="img" aria-label="Image coming soon"></div><figcaption>Custom Fairy Cursor</figcaption></figure>
+          <figure><div class="thumb blank" role="img" aria-label="Image coming soon"></div><figcaption>Simple Custom CSS and JS</figcaption></figure>
+        </div>
+      </section>
+      <section id="ml-results">
+        <h3>Results</h3>
+        <p class="hook">Magical, but easy to use.</p>
+        <p>Moonlit Illustration is a cohesive, visually appealing e-commerce site that reflects the Moonlit Illustration brand. There are interactive and delightfully magical elements that don&rsquo;t overwhelm the user, while also maintaining clear navigation and a streamlined shopping experience.</p>
+      </section>
+      <section id="ml-takeaways">
+        <h3>Takeaways</h3>
+        <p class="hook">What I took from it.</p>
+        <div class="cs-cards">
+          <div><b>Small details make a great site</b><span>The difference between a good website and a great one is the small interactive details. I started with the sparkle cursor and hope to add button hover states and a fully custom cursor.</span></div>
+          <div><b>Test with real people</b><span>Friends found bugs I never would have noticed, like loose icons with no function and a Create Account page that led to a dead end.</span></div>
+          <div><b>Work with the platform</b><span>Going from raw code to WordPress&rsquo;s Additional CSS box was jarring, but a custom CSS and JS plugin made it easier. Plugins can help or cause chaos; sometimes the best fix is deactivating one.</span></div>
+        </div>
+      </section>
+
+      <footer class="cs-foot">
+        <button type="button" class="cs-back">Back to all work</button>
+      </footer>
+    </div>
+  </div>
+</dialog>
+
+<!-- Case study #4. Same pattern as the others. Blank squares are placeholders: replace each with
+     <img class="thumb" src="your-image.jpg" alt="describe the image">. The text is from the project's PDF. -->
+<dialog class="study cs" id="case-firstflow" aria-labelledby="firstflow-title">
+  <button class="study-close" type="button" aria-label="Close case study">&times;</button>
+  <div class="study-body cs-body">
+    <nav class="cs-nav" aria-label="Sections">
+      <button type="button" data-target="ff-context" class="is-on">Context</button>
+      <button type="button" data-target="ff-research">Research</button>
+      <button type="button" data-target="ff-structure">Structure</button>
+      <button type="button" data-target="ff-visual">Visual direction</button>
+      <button type="button" data-target="ff-results">Results</button>
+    </nav>
+    <div class="cs-main">
+      <header class="cs-head">
+        <p class="cs-eyebrow">Design &middot; Writing &middot; Created for Serenity, Courage, and Wisdom</p>
+        <h2 id="firstflow-title">Your First Flow</h2>
+        <p class="lede">A zine about a teen&rsquo;s first period: a guide to understanding your body.</p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Writer &amp; Designer</dd></div>
+          <div><dt>Team</dt><dd>Solo</dd></div>
+          <div><dt>Timeline</dt><dd>September 2025</dd></div>
+          <div><dt>Tools</dt><dd>Canva</dd></div>
+        </dl>
+      </header>
+      <div class="ba ba-hero" style="--pos:50%;--ar:1600 / 1236">
+        <img src="images/firstflow-first-iteration.jpg" alt="First iteration of the zine in warm reds and pinks" width="1600" height="1236" decoding="async">
+        <img class="ba-after" src="images/firstflow-final.jpg" alt="Final zine layout: eight panels in teal and purple with illustrations and the title Your First Flow" width="1600" height="1236" decoding="async">
+        <span class="ba-line" aria-hidden="true"></span>
+        <span class="ba-tag l">First iteration</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Slide between the first iteration and the final zine">
+      </div>
+      <p class="ba-note ba-hero-note">Drag to see the first iteration become the final zine.</p>
+
+      <section id="ff-context">
+        <h3>Context</h3>
+        <p class="hook">A first period shouldn&rsquo;t feel clinical.</p>
+        <p>&ldquo;Your First Flow: A Guide to Understanding Your Body&rdquo; is a mini-zine that explores the experience of a teen&rsquo;s first period and gives tips to help them navigate this confusing time by making the subject approachable and empathetic. Created for Serenity, Courage, and Wisdom, the zine uses the organization&rsquo;s brand colors and typography to maintain a consistent, recognizable visual identity.</p>
+        <p>Many educational resources about menstruation feel clinical and disconnected, leaving teens anxious about the changes happening in their bodies. There are few accessible outlets that normalize and validate the emotions involved. This project seeks to provide a relatable, safe, and visually engaging way for teens to understand and process this milestone, reducing embarrassment and increasing body literacy.</p>
+      </section>
+      <section id="ff-research">
+        <h3>Research</h3>
+        <p class="hook">I asked what I wish I&rsquo;d known.</p>
+        <p>To create &ldquo;Your First Flow&rdquo;, I focused on emotional authenticity and visual storytelling. I thought about things that I would have loved to know as a teen as I was experiencing my first period and even asked others what they wish they knew at that time as well. I read online articles about periods and asked myself what they lacked, and found that most of them lacked the thing we needed most: warmth and empathy.</p>
+      </section>
+      <section id="ff-structure">
+        <h3>Structure</h3>
+        <p class="hook">Walking through it, step by step.</p>
+        <p>The zine serves as an object of meditation, walking them through every step of the experience: What&rsquo;s happening?, What do I need?, Is it normal to feel this way?, Yes! Everything is okay. It even includes a section informing them about when to tell an adult.</p>
+      </section>
+      <section id="ff-visual">
+        <h3>Visual direction</h3>
+        <p class="hook">From warm reds to the brand colors.</p>
+        <p>Originally, the zine had warm reds and pinks, incorporating the teal, white, and purple from the brand kit. Handwritten fonts were used to create a friendly and approachable tone, and the illustrations consisted of diverse people to ensure that everyone feels seen. Droplets and flowing lines mirror the emotional &ldquo;flow&rdquo; of the experience.</p>
+        <div class="car nat" role="region" aria-roledescription="carousel" aria-label="Zine iterations">
+          <div class="car-track" tabindex="0">
+            <div class="car-slide"><figure><img src="images/firstflow-first-iteration.jpg" alt="First iteration of the zine in warm reds and pinks" width="1600" height="1236" decoding="async"><figcaption>First iteration</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/firstflow-second-iteration.jpg" alt="Second iteration of the zine with the brand colors used more boldly" width="1600" height="1236" decoding="async"><figcaption>Second iteration</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/firstflow-final.jpg" alt="Final zine layout: eight panels in teal and purple with illustrations and the title Your First Flow" width="1600" height="1236" decoding="async"><figcaption>Final</figcaption></figure></div>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous">&#8592;</button>
+          <button type="button" class="car-btn next" aria-label="Next">&#8594;</button>
+          <div class="car-dots" aria-hidden="true"></div>
+        </div>
+        <p>The second iteration incorporates the brand colors being used more boldly in the background and the accents, keeping the font and illustrations consistent. The final iteration uses brand colors and fonts through and through, with a different style of inclusive illustrations via feedback from the commissioner.</p>
+        <h4>Design challenges</h4>
+        <p>Representing blood symbolically rather than graphically and delivering emotional depth within a short format.</p>
+      </section>
+      <section id="ff-results">
+        <h3>Results</h3>
+        <p class="hook">Well received in Monroe, NC.</p>
+        <p>The zine was used in First Flow Kits and were well received by teens and educators in Monroe, NC. It was praised for its creative approach to an often taboo topic.</p>
+      </section>
+
+      <footer class="cs-foot">
+        <button type="button" class="cs-back">Back to all work</button>
+      </footer>
+    </div>
+  </div>
+</dialog>
+
+<!-- Case study #5. Same pattern as the others. The text is from the project's PDF. -->
+<dialog class="study cs" id="case-matcha" aria-labelledby="matcha-title">
+  <button class="study-close" type="button" aria-label="Close case study">&times;</button>
+  <div class="study-body cs-body">
+    <nav class="cs-nav" aria-label="Sections">
+      <button type="button" data-target="mm-context" class="is-on">Context</button>
+      <button type="button" data-target="mm-builds">Three builds</button>
+      <button type="button" data-target="mm-results">Results</button>
+    </nav>
+    <div class="cs-main">
+      <header class="cs-head">
+        <p class="cs-eyebrow">Coding &middot; Web development</p>
+        <h2 id="matcha-title">Matcha Madness</h2>
+        <p class="lede">A three-panel webpage reconstruction using Bootstrap methods.</p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Designer &amp; Developer</dd></div>
+          <div><dt>Team</dt><dd>Solo</dd></div>
+          <div><dt>Timeline</dt><dd>October 2025</dd></div>
+          <div><dt>Tools</dt><dd>HTML, CSS, Bootstrap, Canva</dd></div>
+        </dl>
+      </header>
+      <div class="ba ba-hero" style="--pos:50%">
+        <img src="images/matcha-panel-2.png" alt="Panel 2: Matcha Madness in a dark Bootstrap theme with a blue Watch Video button" width="1200" height="661" decoding="async">
+        <img class="ba-after" src="images/matcha-panel-3.jpg" alt="Panel 3: Matcha Madness with the Bootstrap theme customized in green, with photos of matcha powder below" width="1200" height="661" decoding="async">
+        <span class="ba-line" aria-hidden="true"></span>
+        <span class="ba-tag l">Stock theme</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Slide between the stock Bootstrap theme and the customized version">
+      </div>
+      <p class="ba-note ba-hero-note">Drag to compare the stock Bootstrap theme with my customized version.</p>
+
+      <section id="mm-context">
+        <h3>Context</h3>
+        <p class="hook">Same page, three levels of structure.</p>
+        <p>I created 3 iterations of Matcha Madness; first using HTML, CSS, and Bootstrap components, then using a Bootstrap theme with no CSS customization, and finally using HTML and CSS to customize the Bootstrap theme. The overall goal was to strengthen my understanding of HTML, CSS, and Bootstrap and my ability to work within different levels of structure.</p>
+        <p>In web development, developers would often need to work with a mix of custom code and pre-existing code which can sometimes be messy and unfamiliar which would always require adaptability. Over time these websites will change and sometimes result in inconsistent and outdated styling. It is imperative to be able to understand how to build pages from scratch, understand and modify existing templates, and make frameworks that support a consistent modern identity.</p>
+      </section>
+      <section id="mm-builds">
+        <h3>Three builds</h3>
+        <p class="hook">Rebuilt the same content three ways.</p>
+        <p>I created a 3 panel triptych in which I rebuilt the same content with 3 different methods.</p>
+        <h4>Panel 1</h4>
+        <p>I prototyped the webpage using Canva, and then developed the website using only HTML, CSS, and some Bootstrap components. Building the website from scratch allowed me full control over the layout and other design decisions. I implemented a blurred background for visual depth and used Bootstrap&rsquo;s grid system to organize content cleanly.</p>
+        <figure class="cs-one"><img class="thumb" src="images/matcha-panel-1.jpg" alt="Panel 1: Matcha Madness webpage built from scratch, with a blurred photo of a matcha bowl on a wooden board behind the title" width="1200" height="661" loading="lazy" decoding="async"><figcaption>Panel 1: HTML, CSS, and Bootstrap components</figcaption></figure>
+        <h4>Panel 2</h4>
+        <p>I inserted the same content from Panel 1 into an existing Bootstrap theme. Starting with someone else&rsquo;s structure was initially overwhelming, but inspecting classes and studying the layout helped me understand how the theme was built. The most appealing attribute of this theme was the cards for the recipe section, which added clarity and visual appeal. I learned how to navigate pre-written utility classes without breaking the layout.</p>
+        <figure class="cs-one"><img class="thumb" src="images/matcha-panel-2.png" alt="Panel 2: Matcha Madness in a dark Bootstrap theme with a blue Watch Video button" width="1200" height="661" loading="lazy" decoding="async"><figcaption>Panel 2: a Bootstrap theme with no CSS customization</figcaption></figure>
+        <h4>Panel 3</h4>
+        <p>After Panel 2, I was familiar with the theme and was able to confidently override styles and reorganize components to create a unique and polished final version. I modified colors, spacing, and typography, using the &lsquo;Inspect&rsquo; element to track down class names and apply custom CSS. This version reflects a more advanced understanding of how to tailor a framework to specific design goals.</p>
+        <figure class="cs-one"><img class="thumb" src="images/matcha-panel-3.jpg" alt="Panel 3: Matcha Madness with the Bootstrap theme customized in green, with photos of matcha powder below" width="1200" height="663" loading="lazy" decoding="async"><figcaption>Panel 3: HTML and CSS to customize the Bootstrap theme</figcaption></figure>
+      </section>
+      <section id="mm-results">
+        <h3>Results</h3>
+        <p class="hook">Each panel, a different stage.</p>
+        <div class="cs-cards">
+          <div><b>Technical growth</b><span>A real jump in my technical skills across all three panels.</span></div>
+          <div><b>Comfort with themes</b><span>More comfort with Bootstrap themes, and adaptability between scratch-built and theme-based workflows.</span></div>
+          <div><b>Consistency</b><span>Keeping the content consistent even as the design method changed. Each panel reflects a different stage of understanding and creativity!</span></div>
+        </div>
+      </section>
+
+      <footer class="cs-foot">
+        <button type="button" class="cs-back">Back to all work</button>
+      </footer>
+    </div>
+  </div>
+</dialog>
+
+<!-- Case study #6. Text from the project's PDF; the PDF had no images, so these are blank squares. -->
+<dialog class="study cs" id="case-kaleidosoul" aria-labelledby="kaleido-title">
+  <button class="study-close" type="button" aria-label="Close case study">&times;</button>
+  <div class="study-body cs-body">
+    <nav class="cs-nav" aria-label="Sections">
+      <button type="button" data-target="k-context" class="is-on">Context</button>
+      <button type="button" data-target="k-automated">Automated</button>
+      <button type="button" data-target="k-human">Human</button>
+      <button type="button" data-target="k-findings">Findings</button>
+    </nav>
+    <div class="cs-main">
+      <header class="cs-head">
+        <p class="cs-eyebrow">Coding &middot; Design &middot; Generative art</p>
+        <h2 id="kaleido-title">Kaleidosoul</h2>
+        <p class="lede">Comparing mandalas generated by an automated program with those created by human hands.</p>
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Designer &amp; Developer</dd></div>
+          <div><dt>Team</dt><dd>Solo</dd></div>
+          <div><dt>Timeline</dt><dd>November 2026</dd></div>
+          <div><dt>Tools</dt><dd>p5.js</dd></div>
+        </dl>
+      </header>
+      <div class="ba ba-hero" style="--pos:50%;--ar:5 / 4">
+        <img src="images/kaleidosoul-automated-2.jpg" alt="Second poster of computer-generated mandalas: looping pastel lines in blue, green, pink and orange" width="1036" height="1600" decoding="async">
+        <img class="ba-after" src="images/kaleidosoul-people-1.jpg" alt="Poster of human-made mandalas: bold, symmetrical spirograph-like rings in many colors" width="1036" height="1600" decoding="async">
+        <span class="ba-line" aria-hidden="true"></span>
+        <span class="ba-tag l">Computer-generated</span><span class="ba-tag r">Human-made</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Slide between a computer-generated mandala poster and a human-made one">
+      </div>
+      <p class="ba-note ba-hero-note">Drag to compare a computer-generated poster with a human-made one.</p>
+
+      <section id="k-context">
+        <h3>Context</h3>
+        <p class="hook">What would an automated mandala look like?</p>
+        <p>In this project, titled <em>Kaleidosoul</em>, I intended to compare mandalas generated by an automated program with those created by human hands. The concept was inspired by Carl Jung&rsquo;s studies on mandalas and how they reflect the shape of the human soul. Reading about his work made me consider what a mandala would look like if it were automated, given that computers lack a soul.</p>
+      </section>
+      <section id="k-automated">
+        <h3>The automated program</h3>
+        <p class="hook">A program that draws in symmetry.</p>
+        <p>To explore this, I built a p5.js program that generates mandalas automatically. Using functions like noise, map, and symmetry, the program divides the canvas into seven symmetrical sections. As it draws, it uses the previous drawing location as a reference point for the next, producing a seamless design.</p>
+        <p class="study-link"><a href="https://github.com/kn33ya/scope-go" target="_blank" rel="noopener">View the automated program on GitHub &#8599;</a></p>
+      </section>
+      <section id="k-human">
+        <h3>The human comparison</h3>
+        <p class="hook">Same rules, human hands.</p>
+        <p>For the comparison phase, I created a separate program that invited people to make their own mandalas using the exact same parameters provided to the automated version&mdash;specifically, a canvas split equally and symmetrically into seven sections. I shared a prompt on my Instagram story asking followers to generate their own mandalas through this tool.</p>
+        <p class="study-link"><a href="https://github.com/kn33ya/scope-interact" target="_blank" rel="noopener">View the draw-it-yourself program on GitHub &#8599;</a></p>
+      </section>
+      <section id="k-findings">
+        <h3>Posters and findings</h3>
+        <p class="hook">The human ones felt more alive.</p>
+        <p>For every human-submitted mandala I received, I had the automated program generate a corresponding one. I then compiled these designs into four posters: two featuring human-made mandalas and two featuring computer-generated ones. Ultimately, I found that the human-created mandalas felt markedly more playful, lively, and childlike compared to those produced by the automated program.</p>
+        <div class="car nat two" role="region" aria-roledescription="carousel" aria-label="Mandala posters">
+          <div class="car-track" tabindex="0">
+            <div class="car-slide"><figure><img src="images/kaleidosoul-automated-1.jpg" alt="Poster of computer-generated mandalas: tangled pastel lines arranged around several centers" width="1036" height="1600" decoding="async"><figcaption>Poster 1: computer-generated mandalas</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/kaleidosoul-automated-2.jpg" alt="Second poster of computer-generated mandalas: looping pastel lines in blue, green, pink and orange" width="1036" height="1600" decoding="async"><figcaption>Poster 2: computer-generated mandalas</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/kaleidosoul-people-1.jpg" alt="Poster of human-made mandalas: bold, symmetrical spirograph-like rings in many colors" width="1036" height="1600" decoding="async"><figcaption>Poster 3: human-made mandalas</figcaption></figure></div>
+            <div class="car-slide"><figure><img src="images/kaleidosoul-people-2.jpg" alt="Second poster of human-made mandalas, including a heart shape and a bright yellow and pink ring" width="1036" height="1600" decoding="async"><figcaption>Poster 4: human-made mandalas</figcaption></figure></div>
+          </div>
+          <button type="button" class="car-btn prev" aria-label="Previous">&#8592;</button>
+          <button type="button" class="car-btn next" aria-label="Next">&#8594;</button>
+          <div class="car-dots" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <footer class="cs-foot">
+        <button type="button" class="cs-back">Back to all work</button>
+      </footer>
+    </div>
+  </div>
+</dialog>
+
+<!-- About page. Opens full screen with the dissolve, like the case studies (the nav's "About" link has data-open="case-about").
+     Edit the words, links, and photos below. Each polaroid is one <figure>: swap the <div class="photo"> for an <img> and change the caption. -->
+<dialog class="study about" id="case-about" aria-labelledby="about-title">
+  <button class="study-close" type="button" aria-label="Close About">&times;</button>
+  <div class="study-body">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 id="about-title">About Me</h2>
+        <p class="lede">Hello! My name is Nia! I am currently a student at the University of Georgia and I love experimenting with design and code.</p>
+        <p>Over the years I have gained experience in frontend development, PR &amp; marketing, copywriting, content creation, and much more! I have a passion for creating things for others to interact with and enjoy.</p>
+
+        <h3>Experience + Communities</h3>
+        <ul class="exp">
+          <li><span class="exp-name">UGA Libraries</span><span class="exp-role">Communications Intern</span></li>
+          <li><span class="exp-name">Zeta Phi Beta Sorority, Inc., Gamma Chi Chapter</span><span class="exp-role">PR &amp; Social Media Director</span></li>
+          <li><span class="exp-name">University of Georgia</span><span class="exp-role">Graphic Design &amp; New Media</span></li>
+        </ul>
+
+        <h3>Outside of work you can find me...</h3>
+        <ul class="outside">
+          <li><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4.2L6 21V4.5a1 1 0 0 1 1-1z"/></svg><span>reading a new book — follow my <a href="https://fable.co/fabler/nia-431445460541" target="_blank" rel="noopener">Fable</a></span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="2.5" width="13" height="19" rx="2"/><rect x="8.5" y="5.5" width="7" height="5.5" rx=".8"/><path d="M9 14.5v4M7 16.5h4"/><circle cx="15" cy="15.5" r=".8"/><circle cx="16.5" cy="18" r=".8"/></svg><span>tinkering with retro video game consoles</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="9" rx="1"/><rect x="6" y="6" width="4" height="4" rx="1"/><rect x="14" y="6" width="4" height="4" rx="1"/></svg><span>building a Lego set</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg><span>volunteering in the community!</span></li>
+        </ul>
+
+        <h3>Let's get in touch!</h3>
+        <ul class="touch">
+          <li><a href="https://www.linkedin.com/in/nia-baker/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ico-mask ico-linkedin"></span></a></li>
+          <li><a href="https://www.instagram.com/kn33ya/" target="_blank" rel="noopener" aria-label="Instagram"><span class="ico-mask ico-instagram"></span></a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=niabaker0902@gmail.com" target="_blank" rel="noopener" aria-label="Email me (opens Gmail)"><span class="ico-mask ico-email"></span></a></li>
+          <li><a class="touch-text" href="https://docs.google.com/document/d/18npLPWXAT7KjKVDuwKM2UVNGpmWT5q1k_ILTcaRJOG8/edit?usp=sharing" target="_blank" rel="noopener">Resume ↗</a></li>
+        </ul>
+      </div>
+      <div class="stack-wrap">
+      <!-- A stack of polaroids: click (or press Enter) to flip the top one to the back. script.js section 9 runs it. -->
+      <div class="polaroids" data-flip tabindex="0" role="button" aria-label="Photos of me. Click to flip to the next photo.">
+        <figure class="polaroid"><img src="images/about-malcolm-todd.jpg" alt="Me holding a Malcolm Todd tour poster outside the Coca-Cola Roxy at night" width="900" height="900" loading="lazy" decoding="async"><figcaption>seeing Malcolm Todd!</figcaption></figure>
+        <figure class="polaroid"><img src="images/about-volunteering.jpg" alt="Me and four friends in orange safety vests on a community clean-up, smiling for a selfie in the woods" width="900" height="900" loading="lazy" decoding="async"><figcaption>volunteering with my people &lt;/3</figcaption></figure>
+        <figure class="polaroid"><img src="images/about-suiting-up.jpg" alt="Me helping a young camper into a blue helmet and climbing harness at a ropes course" width="900" height="900" loading="lazy" decoding="async"><figcaption>suiting up..</figcaption></figure>
+                
+      </div>
+      <p class="flip-hint">click to flip</p>
+      </div>
+    </div>
+  </div>
+  <button class="doodle-open" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 0l0 0a2 2 0 0 1 0 3L8 19z"/><path d="M14 7l3 3"/></svg>click here to doodle!</button>
+  <canvas class="doodle-canvas" id="doodle-canvas" aria-hidden="true"></canvas>
+  <div class="doodle-bar" id="doodle-bar" role="toolbar" aria-label="Doodle tools" hidden>
+    <div class="db-row">
+      <div class="db-group" role="group" aria-label="Tool">
+        <button type="button" data-tool="pen" aria-pressed="true">Pen</button>
+        <button type="button" data-tool="sticker" aria-pressed="false">Stickers</button>
+      </div>
+      <div class="db-group db-actions">
+        <button type="button" class="db-icon" data-act="undo" aria-label="Undo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+        <button type="button" class="db-icon" data-act="exit" aria-label="Close doodle tools"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="db-group db-stickers" id="db-stickers" role="group" aria-label="Sticker" hidden>
+      <button type="button" data-sticker="heart" aria-pressed="true" aria-label="Heart">&#9829;</button>
+      <button type="button" data-sticker="star" aria-pressed="false" aria-label="Star">&#9733;</button>
+      <button type="button" data-sticker="smile" aria-pressed="false" aria-label="Smiley">&#9786;</button>
+      <button type="button" data-sticker="flower" aria-pressed="false" aria-label="Flower">&#10047;</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Your JavaScript. It goes last so the page above exists by the time it runs. -->
+<script src="thumb-images.js"></script>
+<script src="script.js"></script>
+<!-- The opening animation. It's separate so you can delete it (and the canvas above) without touching anything else. -->
+<script src="intro.js"></script>
+</body>
+</html>
