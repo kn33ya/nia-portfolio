@@ -1,12 +1,3 @@
-/* =====================================================================
-   INTRO.JS: the opening animation
-   What happens (about 2.6 seconds):
-     1. The whole screen is covered in flickering ASCII characters.
-     2. The characters dissolve away, cell by cell, revealing the hero underneath.
-   Click, tap, or press any key to skip. It's skipped automatically if the
-   person has "reduce motion" turned on. To remove the animation completely,
-   delete the <canvas id="intro"> and the intro.js <script> line from index.html.
-   ===================================================================== */
 
 (function () {
   const cvs = document.getElementById('intro');   // the full-screen canvas that covers the page

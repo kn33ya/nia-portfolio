@@ -1,18 +1,4 @@
-/* =====================================================================
-   SCRIPT.JS: how everything moves
-   Sections, in order:
-     1. The aura (p5.js + noise)
-     2. The ASCII word that scrambles and changes
-     3. The filter bar and case study cards
-     4. The case study pop-up
-   ===================================================================== */
 
-
-/* =====================================================================
-   1. THE AURA
-   p5.js looks for two special functions: setup() runs once at the start,
-   draw() runs over and over (about 60 times a second).
-   ===================================================================== */
 
 let t = 0;   // "time": we nudge this a tiny bit every frame, which makes the noise drift
 
